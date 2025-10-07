@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "./ui/button";
 import {
   Dialog,
@@ -11,9 +13,7 @@ import {
 import { Edit, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useQueryClient } from "@tanstack/react-query";
-import { useMutation } from "@tanstack/react-query";
-import { useNote } from "../../hooks/use-note";
+import { useQueryClient, useMutation } from "@tanstack/react-query";
 
 export const ReadOnlyNote = ({
   noteId,
@@ -25,11 +25,6 @@ export const ReadOnlyNote = ({
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const router = useRouter();
   const queryClient = useQueryClient();
-
-  const handleDelete = async () => {
-    await deleteNoteMutation.mutateAsync();
-    setShowDeleteDialog(false);
-  };
 
   const deleteNoteMutation = useMutation({
     mutationFn: async () => {
@@ -43,7 +38,15 @@ export const ReadOnlyNote = ({
       queryClient.invalidateQueries({ queryKey: ["notes"] });
       router.push("/notes");
     },
+    onError: (error) => {
+      console.error("Failed to delete note:", error);
+    },
   });
+
+  const handleDelete = async () => {
+    await deleteNoteMutation.mutateAsync();
+    setShowDeleteDialog(false);
+  };
   return (
     <div className="flex justify-end p-6 space-x-2">
       <Button variant="outline" size="sm" onClick={handleEdit}>

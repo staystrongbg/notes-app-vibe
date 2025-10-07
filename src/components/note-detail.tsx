@@ -34,9 +34,7 @@ export function NoteDetail() {
       return response.json() as Promise<Note>;
     },
   });
-  //   console.log("note", note);
   const handleEdit = () => {
-    // console.log("handle edit note", note);
     if (note) {
       form.reset({
         title: note.title,
@@ -84,7 +82,7 @@ export function NoteDetail() {
       onEdit={handleEdit}
     >
       {isEditing ? (
-        <EditNoteForm noteId={noteId} onEdit={setIsEditing} form={form} />
+        <EditNoteForm noteId={noteId} onEdit={setIsEditing} />
       ) : (
         <ReadOnlyNote noteId={noteId} handleEdit={handleEdit} />
       )}

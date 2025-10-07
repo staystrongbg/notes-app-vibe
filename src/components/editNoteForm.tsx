@@ -9,21 +9,40 @@ import {
   FormMessage,
 } from "./ui/form";
 import { Input } from "./ui/input";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Textarea } from "./ui/textarea";
-import { NoteForm } from "@/lib/schemas";
-import { UseFormReturn } from "react-hook-form";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Note } from "@/generated/prisma";
+import { NoteForm, noteSchema } from "@/lib/schemas";
+import { useEffect } from "react";
 
 export const EditNoteForm = ({
   noteId,
   onEdit,
-  form,
 }: {
   noteId: string;
   onEdit: (isEditing: boolean) => void;
-  form: UseFormReturn<NoteForm>;
 }) => {
   const queryClient = useQueryClient();
+
+  const form = useForm<NoteForm>({
+    resolver: zodResolver(noteSchema),
+    defaultValues: {
+      title: "",
+      body: "",
+    },
+  });
+
+  const { data: note } = useQuery({
+    queryKey: ["note", noteId],
+    queryFn: async () => {
+      const response = await fetch(`/api/notes/${noteId}`);
+      if (!response.ok) throw new Error("Failed to fetch note");
+      return response.json() as Promise<Note>;
+    },
+  });
+
   const updateNoteMutation = useMutation({
     mutationFn: async (data: NoteForm) => {
       const response = await fetch(`/api/notes/${noteId}`, {
@@ -51,6 +70,15 @@ export const EditNoteForm = ({
     onEdit(false);
     form.reset();
   };
+
+  useEffect(() => {
+    if (note) {
+      form.reset({
+        title: note.title,
+        body: note.body,
+      });
+    }
+  }, [note]);
 
   return (
     <div className="p-6">

@@ -5,26 +5,14 @@ import { MainLayout } from "@/components/layout/main-layout";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EditNoteForm } from "./editNoteForm";
 import { ReadOnlyNote } from "./read-only-note";
-import { useNote } from "../../hooks/use-note";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { NoteForm, noteSchema } from "@/lib/schemas";
 import { useQuery } from "@tanstack/react-query";
 import { Note } from "@/generated/prisma";
+import { useState } from "react";
 
 export function NoteDetail() {
   const params = useParams();
   const noteId = params.noteId as string;
-  const { isEditing, setIsEditing } = useNote();
-  console.log("isEditing", isEditing);
-
-  const form = useForm<NoteForm>({
-    resolver: zodResolver(noteSchema),
-    defaultValues: {
-      title: "",
-      body: "",
-    },
-  });
+  const [isEditing, setIsEditing] = useState(false);
 
   const { data: note, isLoading } = useQuery({
     queryKey: ["note", noteId],
@@ -34,14 +22,9 @@ export function NoteDetail() {
       return response.json() as Promise<Note>;
     },
   });
+
   const handleEdit = () => {
-    if (note) {
-      form.reset({
-        title: note.title,
-        body: note.body,
-      });
-    }
-    setIsEditing(true);
+    setIsEditing((prev) => !prev);
   };
 
   if (isLoading) {
@@ -79,12 +62,11 @@ export function NoteDetail() {
       noteContent={isEditing ? undefined : note.body}
       onNoteChange={isEditing ? undefined : undefined}
       readonly={!isEditing}
-      onEdit={handleEdit}
     >
       {isEditing ? (
-        <EditNoteForm noteId={noteId} onEdit={setIsEditing} />
+        <EditNoteForm noteId={noteId} updateNote={handleEdit} />
       ) : (
-        <ReadOnlyNote noteId={noteId} handleEdit={handleEdit} />
+        <ReadOnlyNote noteId={noteId} initiateEdit={handleEdit} />
       )}
     </MainLayout>
   );

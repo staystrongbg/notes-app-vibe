@@ -9,10 +9,9 @@ import { useRouter } from "next/navigation";
 interface TopbarProps {
   title?: string;
   description?: string;
-  onEdit?: () => void;
 }
 
-export function Topbar({ title, description, onEdit }: TopbarProps) {
+export function Topbar({ title, description }: TopbarProps) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { data: session } = useQuery({
@@ -75,11 +74,7 @@ export function Topbar({ title, description, onEdit }: TopbarProps) {
             <LogIn className="h-4 w-4" />
           </Button>
         )}
-        {onEdit && (
-          <Button variant="ghost" size="sm" onClick={onEdit}>
-            <Edit className="h-4 w-4" />
-          </Button>
-        )}
+
         <Button variant="ghost" size="sm">
           <MoreVertical className="h-4 w-4" />
         </Button>

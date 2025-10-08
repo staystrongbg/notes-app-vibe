@@ -10,7 +10,6 @@ interface MainLayoutProps {
   description?: string;
   noteContent?: string;
   onNoteChange?: (content: string) => void;
-  onEdit?: () => void;
   readonly?: boolean;
 }
 
@@ -20,14 +19,13 @@ export function MainLayout({
   description,
   noteContent,
   onNoteChange,
-  onEdit,
   readonly = false,
 }: MainLayoutProps) {
   return (
     <div className="h-screen flex">
       <Sidebar />
       <div className="flex-1 flex flex-col">
-        <Topbar title={title} description={description} onEdit={onEdit} />
+        <Topbar title={title} description={description} />
         {noteContent && (
           <NoteBody
             content={noteContent}

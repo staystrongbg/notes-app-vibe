@@ -19,10 +19,10 @@ import { useEffect } from "react";
 
 export const EditNoteForm = ({
   noteId,
-  onEdit,
+  updateNote,
 }: {
   noteId: string;
-  onEdit: (isEditing: boolean) => void;
+  updateNote: (isEditing: boolean) => void;
 }) => {
   const queryClient = useQueryClient();
 
@@ -55,10 +55,11 @@ export const EditNoteForm = ({
       if (!response.ok) throw new Error("Failed to update note");
       return response.json();
     },
+
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["note", noteId] });
       queryClient.invalidateQueries({ queryKey: ["notes"] });
-      onEdit(false);
+      updateNote(false);
     },
   });
 
@@ -67,7 +68,7 @@ export const EditNoteForm = ({
   };
 
   const handleCancel = () => {
-    onEdit(false);
+    updateNote(false);
     form.reset();
   };
 

@@ -17,10 +17,10 @@ import { useQueryClient, useMutation } from "@tanstack/react-query";
 
 export const ReadOnlyNote = ({
   noteId,
-  handleEdit,
+  initiateEdit,
 }: {
   noteId: string;
-  handleEdit: () => void;
+  initiateEdit: () => void;
 }) => {
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const router = useRouter();
@@ -49,7 +49,7 @@ export const ReadOnlyNote = ({
   };
   return (
     <div className="flex justify-end p-6 space-x-2">
-      <Button variant="outline" size="sm" onClick={handleEdit}>
+      <Button variant="outline" size="sm" onClick={initiateEdit}>
         <Edit className="h-4 w-4 mr-2" />
         Edit
       </Button>

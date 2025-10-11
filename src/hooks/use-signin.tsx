@@ -4,7 +4,8 @@ export const useSignIn = () => {
   const handleSignIn = async (provider: "github" | "google") => {
     await authClient.signIn.social({
       provider,
-      callbackURL: "/notes",
+      callbackURL:
+        "/https://ddamaja-vibe-notes.netlify.app/api/auth/callback/github",
     });
   };
 

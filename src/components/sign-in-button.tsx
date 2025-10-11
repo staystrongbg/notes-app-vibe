@@ -27,12 +27,11 @@ export const SignInButton = () => {
         Sign in with GitHub
       </Button>
       <Button
-        disabled={true}
         onClick={() => handleSignIn("google")}
         className="w-full cursor-pointer"
         variant="outline"
       >
-        Sign in with Google(Not available)
+        Sign in with Google
       </Button>
     </div>
   );

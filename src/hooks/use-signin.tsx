@@ -5,7 +5,7 @@ export const useSignIn = () => {
     await authClient.signIn.social({
       provider,
       callbackURL:
-        "/https://ddamaja-vibe-notes.netlify.app/api/auth/callback/github",
+        "https://ddamaja-vibe-notes.netlify.app/api/auth/callback/github",
     });
   };
 

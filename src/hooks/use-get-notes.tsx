@@ -1,5 +1,5 @@
+import { Note } from "@/generated/prisma";
 import { useQuery } from "@tanstack/react-query";
-import { Note } from "../types";
 
 export const useGetNotes = () => {
   const {

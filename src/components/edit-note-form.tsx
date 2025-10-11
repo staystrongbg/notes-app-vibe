@@ -15,10 +15,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { NoteForm, noteSchema } from "@/lib/schemas";
 import { Note } from "@/generated/prisma";
 import { useEffect } from "react";
-import { useUpdateNote } from "../../hooks/use-update-note";
+import { useUpdateNote } from "@/hooks/use-update-note";
 
 export const EditNoteForm = ({
-    note,
+  note,
   isNoteEdit,
 }: {
   note: Note;

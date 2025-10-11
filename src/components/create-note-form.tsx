@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/form";
 import { Alert } from "./ui/alert";
 import { NoteForm, noteSchema } from "@/lib/schemas";
-import { useCreateNoteMutation } from "../../hooks/use-create-note-mutation";
+import { useCreateNoteMutation } from "../hooks/use-create-note-mutation";
 
 export function CreateNoteForm() {
   const router = useRouter();

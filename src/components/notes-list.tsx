@@ -1,18 +1,40 @@
 "use client";
 
+import { useMemo } from "react";
 import { NoteCard } from "@/components/note-card";
 import { MainLayout } from "@/components/layout/main-layout";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { useNotes } from "@/lib/notes-context";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useGetNotes } from "../../hooks/use-get-notes";
+import { useGetNotes } from "@/hooks/use-get-notes";
 
 export function NotesList() {
   const router = useRouter();
   const { searchQuery, filter } = useNotes();
 
   const { notes, isLoading, error } = useGetNotes();
+
+  const filteredNotes = useMemo(() => {
+    return notes?.filter((note) => {
+      const matchesSearch =
+        searchQuery === "" ||
+        note.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        note.body.toLowerCase().includes(searchQuery.toLowerCase());
+
+      let matchesFilter = true;
+      if (filter === "recent") {
+        // Assume recent means updated in last 7 days
+        const sevenDaysAgo = new Date();
+        sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+        matchesFilter = new Date(note.updatedAt) > sevenDaysAgo;
+      } else if (filter === "starred") {
+        matchesFilter = note.isStarred;
+      }
+
+      return matchesSearch && (filter === "all" || matchesFilter);
+    });
+  }, [notes, searchQuery, filter]);
 
   if (error?.message === "Unauthorized") {
     return (
@@ -48,26 +70,6 @@ export function NotesList() {
       </MainLayout>
     );
   }
-
-  const filteredNotes = notes?.filter((note) => {
-    const matchesSearch =
-      searchQuery === "" ||
-      note.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      note.body.toLowerCase().includes(searchQuery.toLowerCase());
-
-    let matchesFilter = true;
-    if (filter === "recent") {
-      // Assume recent means updated in last 7 days
-      const sevenDaysAgo = new Date();
-      sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-      matchesFilter = new Date(note.updatedAt) > sevenDaysAgo;
-    } else if (filter === "starred") {
-      // For now, no starred, so none
-      matchesFilter = false;
-    }
-
-    return matchesSearch && (filter === "all" || matchesFilter);
-  });
 
   return (
     <MainLayout title="Notes">

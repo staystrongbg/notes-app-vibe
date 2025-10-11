@@ -3,9 +3,9 @@
 import { MoreVertical, LogIn, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { useSignIn } from "../../../hooks/use-signin";
-import { useSignOut } from "../../../hooks/use-signout";
-import { useSession } from "../../../hooks/use-session";
+import { useSignIn } from "../../hooks/use-signin";
+import { useSignOut } from "../../hooks/use-signout";
+import { useSession } from "../../hooks/use-session";
 
 interface TopbarProps {
   title?: string;

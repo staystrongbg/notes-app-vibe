@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { EditNoteForm } from "./edit-note-form";
 import { ReadOnlyNote } from "./read-only-note";
 import { useState } from "react";
-import { useGetNote } from "../../hooks/use-get-note";
+import { useGetNote } from "@/hooks/use-get-note";
 
 export function NoteDetail() {
   const params = useParams();
@@ -58,7 +58,7 @@ export function NoteDetail() {
       {isEditing ? (
         <EditNoteForm note={note} isNoteEdit={handleEdit} />
       ) : (
-        <ReadOnlyNote noteId={noteId} initiateEdit={handleEdit} />
+        <ReadOnlyNote note={note} initiateEdit={handleEdit} />
       )}
     </MainLayout>
   );

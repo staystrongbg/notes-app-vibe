@@ -15,7 +15,7 @@ export const useDeleteMutation = (noteId: string) => {
       return response.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["notes"] });
+      queryClient.invalidateQueries({ queryKey: ["note", noteId] });
       router.push("/notes");
     },
     onError: (error) => {

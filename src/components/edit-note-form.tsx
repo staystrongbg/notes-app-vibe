@@ -9,23 +9,21 @@ import {
   FormMessage,
 } from "./ui/form";
 import { Input } from "./ui/input";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Textarea } from "./ui/textarea";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Note } from "@/generated/prisma";
 import { NoteForm, noteSchema } from "@/lib/schemas";
+import { Note } from "@/generated/prisma";
 import { useEffect } from "react";
+import { useUpdateNote } from "../../hooks/use-update-note";
 
 export const EditNoteForm = ({
-  noteId,
-  updateNote,
+    note,
+  isNoteEdit,
 }: {
-  noteId: string;
-  updateNote: (isEditing: boolean) => void;
+  note: Note;
+  isNoteEdit: (isEditing: boolean) => void;
 }) => {
-  const queryClient = useQueryClient();
-
   const form = useForm<NoteForm>({
     resolver: zodResolver(noteSchema),
     defaultValues: {
@@ -34,52 +32,24 @@ export const EditNoteForm = ({
     },
   });
 
-  const { data: note } = useQuery({
-    queryKey: ["note", noteId],
-    queryFn: async () => {
-      const response = await fetch(`/api/notes/${noteId}`);
-      if (!response.ok) throw new Error("Failed to fetch note");
-      return response.json() as Promise<Note>;
-    },
-  });
-
-  const updateNoteMutation = useMutation({
-    mutationFn: async (data: NoteForm) => {
-      const response = await fetch(`/api/notes/${noteId}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-      if (!response.ok) throw new Error("Failed to update note");
-      return response.json();
-    },
-
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["note", noteId] });
-      queryClient.invalidateQueries({ queryKey: ["notes"] });
-      updateNote(false);
-    },
-  });
+  const updateNoteMutation = useUpdateNote({ noteId: note.id });
 
   const handleSave = async (data: NoteForm) => {
     await updateNoteMutation.mutateAsync(data);
+    isNoteEdit(false);
   };
 
   const handleCancel = () => {
-    updateNote(false);
+    isNoteEdit(false);
     form.reset();
   };
 
   useEffect(() => {
-    if (note) {
-      form.reset({
-        title: note.title,
-        body: note.body,
-      });
-    }
-  }, [note]);
+    form.reset({
+      title: note.title,
+      body: note.body,
+    });
+  }, [note, form]);
 
   return (
     <div className="p-6">

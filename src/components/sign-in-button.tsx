@@ -1,30 +1,21 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { authClient } from "@/lib/auth-client";
-import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { useSignIn } from "../../hooks/use-signin";
+import { useSession } from "../../hooks/use-session";
 
-export function SignInButtons() {
+export const SignInButton = () => {
   const router = useRouter();
-  const { data: session } = useQuery({
-    queryKey: ["session"],
-    queryFn: () => authClient.getSession(),
-  });
-
+  const session = useSession();
   useEffect(() => {
     if (session?.data) {
       router.push("/notes");
     }
   }, [session, router]);
 
-  const handleSignIn = async (provider: "github" | "google") => {
-    await authClient.signIn.social({
-      provider,
-      callbackURL: "/notes",
-    });
-  };
+  const handleSignIn = useSignIn();
 
   return (
     <div className="space-y-4">
@@ -44,4 +35,4 @@ export function SignInButtons() {
       </Button>
     </div>
   );
-}
+};

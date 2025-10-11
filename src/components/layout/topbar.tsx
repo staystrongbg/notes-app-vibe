@@ -1,10 +1,11 @@
 "use client";
 
-import { Edit, MoreVertical, LogIn, LogOut } from "lucide-react";
+import { MoreVertical, LogIn, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { authClient } from "@/lib/auth-client";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
+import Image from "next/image";
+import { useSignIn } from "../../../hooks/use-signin";
+import { useSignOut } from "../../../hooks/use-signout";
+import { useSession } from "../../../hooks/use-session";
 
 interface TopbarProps {
   title?: string;
@@ -12,26 +13,10 @@ interface TopbarProps {
 }
 
 export function Topbar({ title, description }: TopbarProps) {
-  const router = useRouter();
-  const queryClient = useQueryClient();
-  const { data: session } = useQuery({
-    queryKey: ["session"],
-    queryFn: () => authClient.getSession(),
-  });
+  const session = useSession();
+  const handleSignIn = useSignIn();
+  const handleSignOut = useSignOut();
 
-  const handleSignIn = async () => {
-    await authClient.signIn.social({
-      provider: "github",
-      callbackURL: "/notes",
-    });
-  };
-
-  const handleSignOut = async () => {
-    await authClient.signOut();
-    queryClient.invalidateQueries({ queryKey: ["session"] });
-    queryClient.invalidateQueries({ queryKey: ["notes"] });
-    router.push("/");
-  };
   return (
     <div className="h-16 bg-white dark:bg-gray-800 border-b px-6 flex items-center justify-between">
       <div className="flex-1">
@@ -49,10 +34,12 @@ export function Topbar({ title, description }: TopbarProps) {
           <>
             <div className="flex items-center space-x-2">
               {session?.data?.user.image ? (
-                <img
+                <Image
                   src={session?.data?.user.image}
                   alt={session?.data?.user.name || ""}
-                  className="h-8 w-8 rounded-full"
+                  width={32}
+                  height={32}
+                  className="rounded-full"
                 />
               ) : (
                 <div className="h-8 w-8 rounded-full bg-gray-300 flex items-center justify-center">
@@ -70,7 +57,11 @@ export function Topbar({ title, description }: TopbarProps) {
             </Button>
           </>
         ) : (
-          <Button variant="ghost" size="sm" onClick={handleSignIn}>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => handleSignIn("github")}
+          >
             <LogIn className="h-4 w-4" />
           </Button>
         )}

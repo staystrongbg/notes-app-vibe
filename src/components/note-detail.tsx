@@ -3,25 +3,17 @@
 import { useParams } from "next/navigation";
 import { MainLayout } from "@/components/layout/main-layout";
 import { Skeleton } from "@/components/ui/skeleton";
-import { EditNoteForm } from "./editNoteForm";
+import { EditNoteForm } from "./edit-note-form";
 import { ReadOnlyNote } from "./read-only-note";
-import { useQuery } from "@tanstack/react-query";
-import { Note } from "@/generated/prisma";
 import { useState } from "react";
+import { useGetNote } from "../../hooks/use-get-note";
 
 export function NoteDetail() {
   const params = useParams();
   const noteId = params.noteId as string;
   const [isEditing, setIsEditing] = useState(false);
 
-  const { data: note, isLoading } = useQuery({
-    queryKey: ["note", noteId],
-    queryFn: async () => {
-      const response = await fetch(`/api/notes/${noteId}`);
-      if (!response.ok) throw new Error("Failed to fetch note");
-      return response.json() as Promise<Note>;
-    },
-  });
+  const { note, isLoading } = useGetNote(noteId);
 
   const handleEdit = () => {
     setIsEditing((prev) => !prev);
@@ -64,7 +56,7 @@ export function NoteDetail() {
       readonly={!isEditing}
     >
       {isEditing ? (
-        <EditNoteForm noteId={noteId} updateNote={handleEdit} />
+        <EditNoteForm note={note} isNoteEdit={handleEdit} />
       ) : (
         <ReadOnlyNote noteId={noteId} initiateEdit={handleEdit} />
       )}

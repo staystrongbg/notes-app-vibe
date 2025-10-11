@@ -1,38 +1,18 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
 import { NoteCard } from "@/components/note-card";
 import { MainLayout } from "@/components/layout/main-layout";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { useNotes } from "@/lib/notes-context";
 import { Skeleton } from "@/components/ui/skeleton";
-
-interface Note {
-  id: string;
-  title: string;
-  body: string;
-  createdAt: string;
-  updatedAt: string;
-}
+import { useGetNotes } from "../../hooks/use-get-notes";
 
 export function NotesList() {
   const router = useRouter();
   const { searchQuery, filter } = useNotes();
 
-  const { data: notes, isLoading, error } = useQuery({
-    queryKey: ["notes"],
-    queryFn: async () => {
-      const response = await fetch("/api/notes");
-      if (!response.ok) {
-        if (response.status === 401) {
-          throw new Error("Unauthorized");
-        }
-        throw new Error("Failed to fetch notes");
-      }
-      return response.json() as Promise<Note[]>;
-    },
-  });
+  const { notes, isLoading, error } = useGetNotes();
 
   if (error?.message === "Unauthorized") {
     return (
@@ -70,7 +50,8 @@ export function NotesList() {
   }
 
   const filteredNotes = notes?.filter((note) => {
-    const matchesSearch = searchQuery === "" ||
+    const matchesSearch =
+      searchQuery === "" ||
       note.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       note.body.toLowerCase().includes(searchQuery.toLowerCase());
 
@@ -92,8 +73,12 @@ export function NotesList() {
     <MainLayout title="Notes">
       <div className="p-6">
         <div className="mb-6">
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Notes</h1>
-          <p className="text-gray-600 dark:text-gray-400">Your collection of notes</p>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+            Notes
+          </h1>
+          <p className="text-gray-600 dark:text-gray-400">
+            Your collection of notes
+          </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredNotes?.map((note) => (
@@ -108,12 +93,16 @@ export function NotesList() {
         </div>
         {filteredNotes?.length === 0 && notes?.length !== 0 && (
           <div className="text-center py-12">
-            <p className="text-gray-500 dark:text-gray-400">No notes match your filters.</p>
+            <p className="text-gray-500 dark:text-gray-400">
+              No notes match your filters.
+            </p>
           </div>
         )}
         {notes?.length === 0 && (
           <div className="text-center py-12">
-            <p className="text-gray-500 dark:text-gray-400">No notes yet. Create your first note!</p>
+            <p className="text-gray-500 dark:text-gray-400">
+              No notes yet. Create your first note!
+            </p>
           </div>
         )}
       </div>

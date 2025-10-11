@@ -1,11 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
 import { MainLayout } from "@/components/layout/main-layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,41 +16,19 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Alert } from "./ui/alert";
-
-const noteSchema = z.object({
-  title: z.string().min(1, "Title is required"),
-  body: z.string().min(1, "Note content is required"),
-});
-
-type NoteForm = z.infer<typeof noteSchema>;
+import { NoteForm, noteSchema } from "@/lib/schemas";
+import { useCreateNoteMutation } from "../../hooks/use-create-note-mutation";
 
 export function CreateNoteForm() {
   const router = useRouter();
-  const queryClient = useQueryClient();
+
+  const { mutate, isPending, isError, error } = useCreateNoteMutation();
 
   const form = useForm<NoteForm>({
     resolver: zodResolver(noteSchema),
     defaultValues: {
       title: "",
       body: "",
-    },
-  });
-
-  const { mutate, isPending, isError, error } = useMutation({
-    mutationFn: async (data: NoteForm) => {
-      const response = await fetch("/api/notes", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-      if (!response.ok) throw new Error("Failed to create note");
-      return response.json();
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["notes"] });
-      router.push("/notes");
     },
   });
 

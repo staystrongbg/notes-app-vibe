@@ -12,8 +12,7 @@ import {
 } from "./ui/dialog";
 import { Edit, Trash2 } from "lucide-react";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { useQueryClient, useMutation } from "@tanstack/react-query";
+import { useDeleteMutation } from "../../hooks/use-delete-mutation";
 
 export const ReadOnlyNote = ({
   noteId,
@@ -23,25 +22,7 @@ export const ReadOnlyNote = ({
   initiateEdit: () => void;
 }) => {
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
-  const router = useRouter();
-  const queryClient = useQueryClient();
-
-  const deleteNoteMutation = useMutation({
-    mutationFn: async () => {
-      const response = await fetch(`/api/notes/${noteId}`, {
-        method: "DELETE",
-      });
-      if (!response.ok) throw new Error("Failed to delete note");
-      return response.json();
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["notes"] });
-      router.push("/notes");
-    },
-    onError: (error) => {
-      console.error("Failed to delete note:", error);
-    },
-  });
+  const deleteNoteMutation = useDeleteMutation(noteId);
 
   const handleDelete = async () => {
     await deleteNoteMutation.mutateAsync();

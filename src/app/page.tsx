@@ -1,4 +1,4 @@
-import { SignInButtons } from "@/components/sign-in-buttons";
+import { SignInButton } from "@/components/sign-in-button";
 
 export default function Home() {
   return (
@@ -12,7 +12,7 @@ export default function Home() {
             Sign in to access your notes
           </p>
         </div>
-        <SignInButtons />
+        <SignInButton />
       </div>
     </div>
   );

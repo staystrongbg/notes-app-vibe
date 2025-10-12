@@ -1,0 +1,2 @@
+-- This is a baseline migration for the existing database schema
+-- No changes needed as the schema is already applied

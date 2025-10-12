@@ -7,8 +7,8 @@ export const useSignIn = () => {
       provider,
       callbackURL:
         provider === "github"
-          ? "http://localhost:3000/api/auth/callback/github"
-          : "http://localhost:3000/api/auth/callback/google",
+          ? "https://notes-app-vibe.netlify.app/api/auth/callback/github"
+          : "https://notes-app-vibe.netlify.app/api/auth/callback/google",
     });
   };
 

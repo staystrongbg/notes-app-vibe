@@ -1,5 +1,6 @@
 "use client";
 
+import { memo, useMemo } from "react";
 import { useParams } from "next/navigation";
 import { MainLayout } from "@/components/layout/main-layout";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -8,12 +9,19 @@ import { ReadOnlyNote } from "./read-only-note";
 import { useState } from "react";
 import { useGetNote } from "@/hooks/use-get-note";
 
-export function NoteDetail() {
+export const NoteDetail = memo(function NoteDetail() {
   const params = useParams();
   const noteId = params.noteId as string;
   const [isEditing, setIsEditing] = useState(false);
 
   const { note, isLoading } = useGetNote(noteId);
+
+  const title = useMemo(() => note?.title || "Untitled", [note?.title]);
+  const description = useMemo(
+    () =>
+      `Created ${new Date(note?.createdAt ?? new Date()).toLocaleDateString()}`,
+    [note?.createdAt]
+  );
 
   const handleEdit = () => {
     setIsEditing((prev) => !prev);
@@ -49,8 +57,8 @@ export function NoteDetail() {
 
   return (
     <MainLayout
-      title={note.title}
-      description={`Created ${new Date(note.createdAt).toLocaleDateString()}`}
+      title={title}
+      description={description}
       noteContent={isEditing ? undefined : note.body}
       onNoteChange={isEditing ? undefined : undefined}
       readonly={!isEditing}
@@ -62,4 +70,4 @@ export function NoteDetail() {
       )}
     </MainLayout>
   );
-}
+});

@@ -11,14 +11,14 @@ import {
   DialogTrigger,
 } from "./ui/dialog";
 import { Edit, Trash2 } from "lucide-react";
-import { useState } from "react";
+import { useState, useCallback, memo } from "react";
 import { useDeleteMutation } from "@/hooks/use-delete-mutation";
 import { Star } from "lucide-react";
 import { Note } from "@/generated/prisma";
 import { useAddNoteToStarredMutation } from "@/hooks/add-to-starred-mutation";
 import { useUnStarNoteMutation } from "@/hooks/use-unStarred-mutation";
 
-export const ReadOnlyNote = ({
+const ReadOnlyNoteComponent = ({
   note,
   initiateEdit,
 }: {
@@ -32,12 +32,12 @@ export const ReadOnlyNote = ({
   const addNoteToStarredMutation = useAddNoteToStarredMutation();
   const unStarredMutation = useUnStarNoteMutation();
 
-  const handleDelete = async () => {
+  const handleDelete = useCallback(async () => {
     await deleteNoteMutation.mutateAsync();
     setShowDeleteDialog(false);
-  };
+  }, [deleteNoteMutation]);
 
-  const handleStarred = async () => {
+  const handleStarred = useCallback(async () => {
     const newStarred = !isStarred;
     setIsStarred(newStarred);
     try {
@@ -50,7 +50,7 @@ export const ReadOnlyNote = ({
       console.error("Failed to update note starred status:", error);
       setIsStarred(!newStarred);
     }
-  };
+  }, [isStarred, addNoteToStarredMutation, unStarredMutation, note.id]);
 
   return (
     <div className="flex justify-end p-6 space-x-2">
@@ -103,3 +103,7 @@ export const ReadOnlyNote = ({
     </div>
   );
 };
+
+ReadOnlyNoteComponent.displayName = 'ReadOnlyNote';
+
+export const ReadOnlyNote = memo(ReadOnlyNoteComponent);

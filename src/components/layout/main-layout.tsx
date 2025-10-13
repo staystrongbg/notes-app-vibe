@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import { Sidebar } from "./sidebar";
 import { Topbar } from "./topbar";
 import { NoteBody } from "./note-body";
@@ -13,7 +14,7 @@ interface MainLayoutProps {
   readonly?: boolean;
 }
 
-export function MainLayout({
+export const MainLayout = memo(function MainLayout({
   children,
   title,
   description,
@@ -37,4 +38,4 @@ export function MainLayout({
       </div>
     </div>
   );
-}
+});

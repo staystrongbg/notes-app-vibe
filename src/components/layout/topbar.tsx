@@ -6,13 +6,17 @@ import Image from "next/image";
 import { useSignIn } from "../../hooks/use-signin";
 import { useSignOut } from "../../hooks/use-signout";
 import { useSession } from "../../hooks/use-session";
+import { memo } from "react";
 
 interface TopbarProps {
   title?: string;
   description?: string;
 }
 
-export function Topbar({ title, description }: TopbarProps) {
+export const Topbar = memo(function Topbar({
+  title,
+  description,
+}: TopbarProps) {
   const session = useSession();
   const handleSignIn = useSignIn();
   const handleSignOut = useSignOut();
@@ -72,4 +76,4 @@ export function Topbar({ title, description }: TopbarProps) {
       </div>
     </div>
   );
-}
+});

@@ -2,6 +2,7 @@
 
 import { Textarea } from "@/components/ui/textarea";
 import { useNotes } from "@/lib/notes-context";
+import { memo } from "react";
 
 interface NoteBodyProps {
   content: string;
@@ -9,7 +10,11 @@ interface NoteBodyProps {
   readonly?: boolean;
 }
 
-export function NoteBody({ content, onChange, readonly = false }: NoteBodyProps) {
+export const NoteBody = memo(function NoteBody({
+  content,
+  onChange,
+  readonly = false,
+}: NoteBodyProps) {
   const { searchQuery } = useNotes();
 
   const highlightText = (text: string, query: string) => {
@@ -23,7 +28,9 @@ export function NoteBody({ content, onChange, readonly = false }: NoteBodyProps)
       <div className="flex-1 p-6">
         <div
           className="w-full h-auto text-gray-600 font-mono leading-relaxed text-xl text-left whitespace-pre-wrap"
-          dangerouslySetInnerHTML={{ __html: highlightText(content, searchQuery) }}
+          dangerouslySetInnerHTML={{
+            __html: highlightText(content, searchQuery),
+          }}
         />
       </div>
     );
@@ -40,4 +47,4 @@ export function NoteBody({ content, onChange, readonly = false }: NoteBodyProps)
       />
     </div>
   );
-}
+});

@@ -52,7 +52,7 @@ const ReadOnlyNoteComponent = ({
         <Edit className="h-4 w-4 mr-2" />
         Edit
       </Button>
-      <DeleteNoteModal note={note} />
+      <DeleteNoteModal noteId={note.id} />
     </div>
   );
 };

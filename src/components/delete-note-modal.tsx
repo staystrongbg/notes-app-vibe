@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import { useDeleteMutation } from "@/hooks/use-delete-mutation";
 import { useCallback } from "react";
 import {
@@ -12,14 +12,10 @@ import {
 } from "./ui/dialog";
 import { Button } from "./ui/button";
 import { Trash2 } from "lucide-react";
-import { useParams } from "next/navigation";
 
 //TODO: Implement more generic modal component, modalProps({fn, title, description, btnText, btnVariant, })
 
-export const DeleteNoteModal = () => {
-  const params = useParams();
-  const noteId = params.noteId as string;
-
+export const DeleteNoteModal = memo(({ noteId }: { noteId: string }) => {
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const deleteNoteMutation = useDeleteMutation(noteId);
 
@@ -59,4 +55,6 @@ export const DeleteNoteModal = () => {
       </DialogContent>
     </Dialog>
   );
-};
+});
+
+DeleteNoteModal.displayName = "DeleteNoteModal";

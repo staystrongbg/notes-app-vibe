@@ -12,6 +12,7 @@ import { useGetNote } from "@/hooks/use-get-note";
 export const NoteDetail = memo(function NoteDetail() {
   const params = useParams();
   const noteId = params.noteId as string;
+
   const [isEditing, setIsEditing] = useState(false);
 
   const { note, isLoading } = useGetNote(noteId);

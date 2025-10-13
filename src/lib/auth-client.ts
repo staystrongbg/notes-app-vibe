@@ -1,8 +1,6 @@
 import { createAuthClient } from "better-auth/client";
+import { BASE_URL } from "./constants";
 
 export const authClient = createAuthClient({
-  baseURL:
-    process.env.NODE_ENV === "production"
-      ? process.env.NEXT_PUBLIC_BETTER_AUTH_URL
-      : "http://localhost:3000",
+  baseURL: BASE_URL,
 });

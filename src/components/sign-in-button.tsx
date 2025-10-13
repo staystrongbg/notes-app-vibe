@@ -1,12 +1,12 @@
 "use client";
 
+import { memo, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 import { useSignIn } from "@/hooks/use-signin";
 import { useSession } from "@/hooks/use-session";
 
-export const SignInButton = () => {
+export const SignInButton = memo(function SignInButton() {
   const router = useRouter();
   const session = useSession();
   const handleSignIn = useSignIn();
@@ -35,4 +35,4 @@ export const SignInButton = () => {
       </Button>
     </div>
   );
-};
+});

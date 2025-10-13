@@ -2,13 +2,14 @@ import { authClient } from "@/lib/auth-client";
 
 export const useSignIn = () => {
   const handleSignIn = async (provider: "github" | "google") => {
-    console.log(provider);
+    const baseURL =
+      process.env.NODE_ENV === "production"
+        ? process.env.NEXT_PUBLIC_BETTER_AUTH_URL
+        : "http://localhost:3000";
+
     await authClient.signIn.social({
       provider,
-      callbackURL:
-        provider === "github"
-          ? "https://ddamaja-vibe-notes.netlify.app/api/auth/callback/github"
-          : "https://ddamaja-vibe-notes.netlify.app/api/auth/callback/google",
+      callbackURL: `${baseURL}/api/auth/callback/${provider}`,
     });
   };
 

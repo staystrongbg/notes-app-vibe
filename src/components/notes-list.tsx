@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, memo } from "react";
 import { NoteCard } from "@/components/note-card";
 import { MainLayout } from "@/components/layout/main-layout";
 import { useRouter } from "next/navigation";
@@ -9,7 +9,7 @@ import { useNotes } from "@/lib/notes-context";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useGetNotes } from "@/hooks/use-get-notes";
 
-export function NotesList() {
+export const NotesList = memo(function NotesList() {
   const router = useRouter();
   const { searchQuery, filter } = useNotes();
 
@@ -110,4 +110,4 @@ export function NotesList() {
       </div>
     </MainLayout>
   );
-}
+});

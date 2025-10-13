@@ -1,5 +1,6 @@
 "use client";
 
+import { memo, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatDistanceToNow } from "date-fns";
 
@@ -10,8 +11,8 @@ interface NoteCardProps {
   onClick?: () => void;
 }
 
-export function NoteCard({ title, body, updatedAt, onClick }: NoteCardProps) {
-  const preview = body.slice(0, 150) + (body.length > 150 ? "..." : "");
+export const NoteCard = memo(function NoteCard({ title, body, updatedAt, onClick }: NoteCardProps) {
+  const preview = useMemo(() => body.slice(0, 150) + (body.length > 150 ? "..." : ""), [body]);
 
   return (
     <Card
@@ -33,4 +34,4 @@ export function NoteCard({ title, body, updatedAt, onClick }: NoteCardProps) {
       </CardContent>
     </Card>
   );
-}
+});

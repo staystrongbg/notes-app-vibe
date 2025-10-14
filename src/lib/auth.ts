@@ -12,6 +12,7 @@ export const auth = betterAuth({
   trustedOrigins: [
     "http://localhost:3000",
     "https://ddamaja-vibe-notes.netlify.app",
+    "https://notes-app-vibe.vercel.app",
   ],
   socialProviders: {
     github: {
